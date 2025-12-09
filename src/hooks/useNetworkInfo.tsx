@@ -1,0 +1,36 @@
+import { useChainId } from 'wagmi';
+import { useState, useEffect } from 'react';
+import { arbitrumSepolia } from 'wagmi/chains';
+
+export function useNetworkInfo() {
+  const chainId = useChainId();
+  const [isMounted, setIsMounted] = useState(false);
+  
+  useEffect(() => {
+    setIsMounted(true);
+  }, []);
+  
+  // Check if connected to Arbitrum Sepolia
+  const isArbitrumSepolia = isMounted && chainId === arbitrumSepolia.id;
+  
+  // Determine network name based on chain ID
+  let networkName = "Unknown Network";
+  let networkClass = "bg-gray-900/50 text-gray-400";
+  let tokenSymbol = "ETH"; // Default symbol
+  
+  if (isArbitrumSepolia) {
+    networkName = "Arbitrum Sepolia";
+    networkClass = "bg-blue-900/50 text-blue-400";
+    tokenSymbol = "ETH";
+  }
+  
+  return {
+    chainId,
+    isMainnet: false,
+    isTestnet: isArbitrumSepolia,
+    networkName,
+    networkClass,
+    tokenSymbol,
+    isMounted
+  };
+} 
